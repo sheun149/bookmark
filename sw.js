@@ -1,5 +1,5 @@
 /* 책갈피 서비스 워커 — 앱 셸은 오프라인 캐시, 외부 CDN(Tesseract)·폰트는 네트워크 우선 */
-const CACHE = 'bookmark-shell-v1.0.0';
+const CACHE = 'bookmark-shell-v1.1.0';
 const SHELL = [
   './',
   './index.html',

@@ -484,6 +484,9 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
 }
 .ocr-hint.is-on{max-height:34px;opacity:1;margin:8px 2px 0}
 .ocr-hint svg{width:12px;height:12px;flex:0 0 auto;opacity:.85}
+.ocr-hint span{min-width:0}
+.ocr-hint.tall.is-on{max-height:56px;align-items:flex-start}
+.ocr-hint.tall svg{margin-top:1.5px}
 
 /* ---------- voice banner ---------- */
 .voice-card{
@@ -537,6 +540,27 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
   animation:caretBlink 1s steps(1) infinite;
 }
 @keyframes caretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+.v-wave[hidden]{display:none}
+.v-live[hidden]{display:none}
+.v-alt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.v-alt[hidden]{display:none}
+.v-btn{
+  display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 12px;border-radius:9px;
+  border:1px solid rgba(246,241,228,.26);background:rgba(246,241,228,.08);color:#F7F2E5;
+  font-size:11px;font-weight:700;letter-spacing:-.012em;white-space:nowrap;
+  text-decoration:none;-webkit-tap-highlight-color:transparent;
+}
+.v-btn svg{width:12px;height:12px;flex:0 0 auto;opacity:.9}
+.v-btn:active{transform:scale(.98);background:rgba(246,241,228,.16)}
+.v-btn.solid{background:linear-gradient(160deg,#E0C28F,#C09A5C);border-color:transparent;color:#2A2118;box-shadow:0 8px 16px -12px rgba(0,0,0,.8)}
+.v-btn.solid svg{opacity:1;color:#3B2C18}
+.v-btn[hidden]{display:none}
+.v-note{
+  flex:1 0 100%;margin:3px 0 0;font-size:9.5px;line-height:1.5;color:rgba(246,241,228,.56);
+  letter-spacing:-.005em;word-break:keep-all;
+}
+.v-note b{color:rgba(246,241,228,.82);font-weight:700}
 
 /* ---------- ocr card ---------- */
 .ocr-card{
@@ -981,6 +1005,11 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
         </div>
       </div>
 
+      <p class="ocr-hint tall" id="voiceHint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9.7" y="3.2" width="4.6" height="8" rx="2.3"/><path d="M6 10.6a6 6 0 0012 0M12 16.6v3"/></svg>
+        <span>키보드 상단 🎙️ 마이크를 누르면 지금 화면에서도 바로 말로 입력할 수 있어요</span>
+      </p>
+
       <p class="ocr-hint" id="ocrHint">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.2 8.8a2.2 2.2 0 00-3.1-3.1L5 16.8V20z"/><path d="M14.4 7.4l2.2 2.2"/></svg>
         오타가 있으면 위 입력창에서 바로 다듬어 주세요
@@ -993,6 +1022,7 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9.2" y="3.2" width="5.6" height="10" rx="2.8"/><path d="M5.8 11.2a6.2 6.2 0 0012.4 0M12 17.4v3.1"/></svg>
           </span>
           <span class="v-title" id="vTitle">듣고 있어요…</span>
+          <span class="v-chip" id="vChip" hidden>마이크 연결됨</span>
           <button class="v-stop" id="vStop" aria-label="음성 입력 멈춤">
             <svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="1.6"/></svg>
             <span id="vStopLabel">멈춤</span>
@@ -1001,6 +1031,17 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
         <p class="v-sub" id="vSub">다 읽으시면 멈춤을 눌러 주세요</p>
         <div class="v-wave" id="vWave" aria-hidden="true"></div>
         <div class="v-live" id="vLive"><span class="ph">말씀하시면 여기에 받아 적어요</span></div>
+        <div class="v-alt" id="vAlt" hidden>
+          <a class="v-btn solid" id="vChrome" href="intent://sheun149.github.io/bookmark/#Intent;scheme=https;package=com.android.chrome;end" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 4.6h6v6"/><path d="M19.4 4.6l-8 8"/><path d="M18 14.2v4.4a1.4 1.4 0 01-1.4 1.4H5.4A1.4 1.4 0 014 18.6V7.4A1.4 1.4 0 015.4 6H10"/></svg>
+            Chrome에서 열기
+          </a>
+          <button class="v-btn" id="vKeyboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.6" y="6.4" width="18.8" height="11.2" rx="2.2"/><path d="M6.4 10h.1M9.6 10h.1M12.8 10h.1M16 10h.1M6.4 12.8h.1M9.6 12.8h.1M12.8 12.8h.1M16 12.8h.1M8.4 15.2h7.2"/></svg>
+            키보드 마이크로 입력하기
+          </button>
+          <p class="v-note" id="vNote">버튼이 안 열리면 <b>sheun149.github.io/bookmark</b>를 Chrome 주소창에 붙여 넣어 주세요</p>
+        </div>
       </div>
 
       <!-- 사진 인식 상태 -->
@@ -1438,6 +1479,7 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
     if (id === 'sheet') {
       stopVoice();
       hideVoiceCard();
+      hideVoiceHint();
       releaseOcr();
     }
   }
@@ -1942,8 +1984,14 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
 
   /* =========================================================
      말로 담기 (SpeechRecognition)
+     — 안드로이드 크롬·인앱 브라우저(WebView)에서도 끝까지 살아 있게
      ========================================================= */
-  var voice = { on: false, rec: null, said: '', interim: '', restarts: 0, timer: null };
+  var IS_ANDROID = /Android/i.test(navigator.userAgent);
+
+  var voice = {
+    on: false, rec: null, said: '', interim: '', restarts: 0,
+    timer: null, startTimer: null, SR: null, started: false
+  };
 
   function waveBars(){
     var hs = [40,62,84,50,94,68,36,78,56,100,44,72,40,86,60,32,74,52,90,46,66,38,80,58,96,50,70,42,88,54,76,34,82,48,92,60,72,44,86,56];
@@ -1953,70 +2001,174 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
     }).join('');
   }
 
+  function setToolVoice(on){
+    var t = $('#toolVoice');
+    t.classList.toggle('is-on', !!on);
+    t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('#toolVoice .lbl').textContent = on ? '듣는 중' : '말로 담기';
+  }
+
+  function hideVoiceHint(){ $('#voiceHint').classList.remove('is-on'); }
+  function showVoiceHint(){ $('#voiceHint').classList.add('is-on'); }
+
+  function hideVoiceAlt(){
+    $('#vAlt').hidden = true;
+    $('#vChip').hidden = true;
+    $('#vWave').hidden = false;
+  }
+
+  function scrollVoiceIntoView(){
+    var card = $('#voiceCard');
+    if (!card.classList.contains('is-on')) return;
+    [70, 340].forEach(function(ms){
+      setTimeout(function(){
+        try { card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+      }, ms);
+    });
+  }
+
   function showVoiceCard(){
-    $('#voiceCard').classList.add('is-on');
-    $('#voiceCard').classList.remove('is-error');
+    var card = $('#voiceCard');
+    card.classList.add('is-on');
+    card.classList.remove('is-error');
+    hideVoiceAlt();
     $('#vTitle').textContent = '듣고 있어요…';
-    $('#vSub').textContent = '다 읽으시면 멈춤을 눌러 주세요';
+    $('#vSub').textContent = '마이크를 여는 중이에요…';
     $('#vStopLabel').textContent = '멈춤';
+    $('#vLive').hidden = false;
     $('#vLive').innerHTML = '<span class="ph">말씀하시면 여기에 받아 적어요</span>';
     waveBars();
+    hideVoiceHint();
+    scrollVoiceIntoView();
   }
-  function hideVoiceCard(){ $('#voiceCard').classList.remove('is-on', 'is-error'); }
-  function resetVoice(){
-    if (voice.on) stopVoice();
-    hideVoiceCard();
-    $('#vLive').innerHTML = '<span class="ph">말씀하시면 여기에 받아 적어요</span>';
+
+  function hideVoiceCard(){
+    $('#voiceCard').classList.remove('is-on', 'is-error');
+    hideVoiceAlt();
   }
-  function voiceError(title, sub){
+
+  /* 듣기 코어 정리 — 타이머·이벤트·인스턴스를 모두 놓아 줌 */
+  function voiceStopCore(){
     voice.on = false;
-    if (voice.rec) { try { voice.rec.abort(); } catch (e) {} voice.rec = null; }
     clearTimeout(voice.timer);
-    $('#voiceCard').classList.add('is-on', 'is-error');
+    clearTimeout(voice.startTimer);
+    var rec = voice.rec;
+    voice.rec = null;
+    voice.started = false;
+    if (rec) {
+      try {
+        rec.onresult = null; rec.onstart = null; rec.onend = null; rec.onerror = null;
+        rec.abort();
+      } catch (e) {}
+    }
+    $('#vChip').hidden = true;
+  }
+
+  /* 대안 안내 — 막힌 화면에서도 담을 길을 같이 보여 줌 (Chrome에서 열기 + 키보드 마이크) */
+  function voiceAlt(title, sub, warn, ph){
+    voiceStopCore();
+    var card = $('#voiceCard');
+    card.classList.add('is-on');
+    card.classList.toggle('is-error', !!warn);
     $('#vTitle').textContent = title;
     $('#vSub').textContent = sub;
     $('#vStopLabel').textContent = '닫기';
+    $('#vLive').hidden = true;
+    $('#vWave').hidden = true;
+    $('#vChrome').hidden = !IS_ANDROID;
+    $('#vAlt').hidden = false;
+    setToolVoice(false);
+    scrollVoiceIntoView();
+  }
+
+  /* 다시 시도할 수 있는 오류 — 안내만 */
+  function voiceError(title, sub){
+    voiceStopCore();
+    var card = $('#voiceCard');
+    card.classList.add('is-on', 'is-error');
+    hideVoiceAlt();
+    $('#vWave').hidden = true;
+    $('#vTitle').textContent = title;
+    $('#vSub').textContent = sub;
+    $('#vStopLabel').textContent = '닫기';
+    $('#vLive').hidden = false;
     $('#vLive').innerHTML = '<span class="ph">아래 입력창에 직접 적어 주세요</span>';
-    $('#toolVoice').classList.remove('is-on');
-    $('#toolVoice').setAttribute('aria-pressed', 'false');
-    $('#toolVoice .lbl').textContent = '말로 담기';
+    setToolVoice(false);
+    scrollVoiceIntoView();
+  }
+
+  function resetVoice(){
+    if (voice.on) stopVoice();
+    hideVoiceCard();
+    hideVoiceHint();
+    $('#vLive').hidden = false;
+    $('#vLive').innerHTML = '<span class="ph">말씀하시면 여기에 받아 적어요</span>';
   }
 
   function startVoice(){
     if (voice.on) { stopVoice(); return; }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      toast('이 브라우저는 음성 인식을 지원하지 않아요. Chrome·Safari에서 써 주세요');
-      voiceError('음성 인식을 쓸 수 없어요', '지원하지 않는 브라우저예요. 입력창에 직접 적어 주세요.');
-      return;
-    }
     closeOcrUi();
-    voice.on = true;
-    voice.said = $('#quoteText').value.trim();
+    var el = $('#quoteText');
+    try { el.blur(); } catch (e) {}   /* 키보드를 내려 음성 카드가 가려지지 않게 */
+    voice.said = el.value.trim();
     voice.interim = '';
     voice.restarts = 0;
-    $('#toolVoice').classList.add('is-on');
-    $('#toolVoice').setAttribute('aria-pressed', 'true');
-    $('#toolVoice .lbl').textContent = '듣는 중';
+    voice.started = false;
+    voice.SR = SR || null;
+
+    if (!SR) {
+      voiceAlt(
+        IS_ANDROID ? '이 화면에서는 마이크를 못 써요' : '이 브라우저는 음성 인식을 못 써요',
+        IS_ANDROID
+          ? '이 화면(앱 안 브라우저)에는 음성 인식 기능이 없어요. Chrome에서 열거나, 키보드 마이크로 말해 주세요.'
+          : 'Chrome·Safari에서 열면 말로 담을 수 있어요. 지금은 키보드 마이크로 말해 주세요.'
+      );
+      return;
+    }
+
+    voice.on = true;
+    setToolVoice(true);
     showVoiceCard();
     startRecognition(SR);
   }
 
+  /* 안드로이드는 문장마다 새 인스턴스로 이어 듣는다 (continuous+재start의 InvalidStateError 회피) */
   function startRecognition(SR){
+    if (!voice.on) return;
+    SR = SR || voice.SR;
+    if (!SR) {
+      voiceAlt('이 화면에서는 마이크를 못 써요', 'Chrome에서 열거나 키보드 마이크로 말해 주세요.');
+      return;
+    }
+
     var rec;
     try {
       rec = new SR();
     } catch (e) {
-      voiceError('마이크를 열지 못했어요', '입력창에 직접 적어 주세요.');
+      voiceAlt('마이크를 열지 못했어요', (IS_ANDROID ? 'Chrome에서 열거나 ' : '') + '키보드 마이크로 말해 주세요.', true);
       return;
     }
+
+    voice.rec = rec;
+    voice.started = false;
     rec.lang = 'ko-KR';
-    rec.continuous = true;
+    rec.continuous = !IS_ANDROID;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
 
+    rec.onstart = function(){
+      if (!voice.on || voice.rec !== rec) return;
+      voice.started = true;
+      clearTimeout(voice.startTimer);
+      $('#vChip').hidden = false;
+      $('#vSub').textContent = '마이크가 연결됐어요 — 다 읽으시면 멈춤을 눌러 주세요';
+      $('#voiceCard').classList.remove('is-error');
+    };
+
     rec.onresult = function(ev){
-      if (!voice.on) return;
+      if (!voice.on || voice.rec !== rec) return;
       var interim = '';
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
         var r = ev.results[i];
@@ -2037,68 +2189,99 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
       if (show) {
         $('#vLive').innerHTML = '<span class="q">“</span>' + esc(show) + '<i class="v-caret"></i>';
       }
+      $('#vChip').hidden = false;
       $('#voiceCard').classList.remove('is-error');
       $('#vTitle').textContent = '듣고 있어요…';
-      $('#vSub').textContent = '다 읽으시면 멈춤을 눌러 주세요';
     };
 
     rec.onerror = function(ev){
+      if (!voice.on || voice.rec !== rec) return;
       var err = ev.error || '';
-      if (!voice.on) return;
       if (err === 'not-allowed' || err === 'service-not-allowed') {
-        voiceError('마이크 권한이 꺼져 있어요', '주소창의 자물쇠(사이트 설정)에서 마이크를 허용한 뒤 다시 눌러 주세요.');
-        toast('마이크 권한이 필요해요. 사이트 설정에서 허용해 주세요');
+        voiceAlt('마이크 사용이 막혀 있어요',
+          IS_ANDROID
+            ? '사이트 설정에서 마이크를 허용하거나, Chrome에서 열거나, 키보드 마이크로 말해 주세요.'
+            : '주소창의 자물쇠(사이트 설정)에서 마이크를 허용한 뒤 다시 눌러 주세요.',
+          true);
       } else if (err === 'audio-capture') {
-        voiceError('마이크를 찾을 수 없어요', '마이크가 연결돼 있는지 확인하고 다시 시도해 주세요.');
+        voiceAlt('마이크를 찾을 수 없어요',
+          '마이크가 연결돼 있는지 확인하거나, 키보드 마이크로 말해 주세요.', true);
       } else if (err === 'network') {
         voiceError('음성 인식 서버에 연결하지 못했어요', '인터넷 연결을 확인하고 다시 눌러 주세요.');
+      } else if (err === 'language-not-supported') {
+        voiceAlt('한국어 인식을 못 하는 환경이에요',
+          (IS_ANDROID ? 'Chrome에서 열거나 ' : '') + '키보드 마이크로 말해 주세요.', true);
       } else if (err === 'aborted') {
-        /* 사용자가 멈춤을 눌렀거나 시트를 닫은 경우 */
+        /* 사용자가 멈춤·닫기를 눌렀거나 시트를 닫은 경우 */
       } else if (err === 'no-speech') {
-        $('#vSub').textContent = '목소리를 기다리고 있어요 — 조금 크게 읽어 주세요';
+        if (voice.started) $('#vSub').textContent = '목소리를 기다리고 있어요 — 조금 크게 읽어 주세요';
       }
     };
 
     rec.onend = function(){
-      if (!voice.on) return;
-      if (voice.restarts > 40) {
+      if (!voice.on || voice.rec !== rec) return;
+      voice.rec = null;
+      voice.started = false;
+      $('#vChip').hidden = true;
+      try { rec.onresult = null; rec.onstart = null; rec.onend = null; rec.onerror = null; } catch (e) {}
+      if (voice.restarts > 80) {
         voiceError('음성 인식이 멈췄어요', '멈춤을 누르고 다시 시도해 주세요.');
         return;
       }
       voice.restarts += 1;
+      $('#vSub').textContent = '이어서 듣고 있어요…';
       voice.timer = setTimeout(function(){
         if (!voice.on) return;
-        try { rec.start(); } catch (e) { /* 이미 시작된 경우 무시 */ }
-      }, 260);
+        startRecognition(SR);
+      }, IS_ANDROID ? 240 : 180);
     };
 
-    voice.rec = rec;
     try {
       rec.start();
     } catch (e) {
-      voiceError('마이크를 열지 못했어요', '입력창에 직접 적어 주세요.');
+      voiceAlt('마이크를 열지 못했어요',
+        (IS_ANDROID ? 'Chrome에서 열거나 ' : '') + '키보드 마이크로 말해 주세요.', true);
+      return;
     }
+
+    /* onstart가 5초 안에 오지 않으면 무한 대기하지 않고 대안 안내 */
+    clearTimeout(voice.startTimer);
+    voice.startTimer = setTimeout(function(){
+      if (!voice.on || voice.rec !== rec || voice.started) return;
+      voiceAlt('마이크가 응답하지 않아요',
+        '권한 창이 떴는지 확인해 주세요. 안 되면 ' +
+        (IS_ANDROID ? 'Chrome에서 열거나 ' : '') + '키보드 마이크로 말해 주세요.', true,
+        '아래 버튼으로도 말할 수 있어요');
+    }, 5000);
+  }
+
+  /* 키보드 상단 마이크로 입력 — 마이크를 못 여는 화면(WebView)의 확실한 길 */
+  function keyboardMic(){
+    voiceStopCore();
+    hideVoiceCard();
+    setToolVoice(false);
+    var el = $('#quoteText');
+    showVoiceHint();
+    try { el.focus(); } catch (e) {}
+    setTimeout(function(){
+      try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
+      try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    }, 300);
   }
 
   function stopVoice(){
-    if (!voice.on && !voice.rec) return;
+    if (!voice.on && !voice.rec) { hideVoiceCard(); setToolVoice(false); return; }
     if (voice.interim) {
       voice.said = (voice.said ? voice.said + ' ' : '') + voice.interim;
-      $('#quoteText').value = voice.said;
+      if (voice.said) $('#quoteText').value = voice.said;
       voice.interim = '';
       countText();
     }
-    voice.on = false;
-    clearTimeout(voice.timer);
-    if (voice.rec) {
-      var rec = voice.rec;
-      voice.rec = null;
-      try { rec.onend = null; rec.onerror = null; rec.stop(); } catch (e) {}
-    }
+    voiceStopCore();
     hideVoiceCard();
-    $('#toolVoice').classList.remove('is-on');
-    $('#toolVoice').setAttribute('aria-pressed', 'false');
-    $('#toolVoice .lbl').textContent = '말로 담기';
+    hideVoiceHint();
+    setToolVoice(false);
+    if (IS_ANDROID) return;  /* 안드로이드는 키보드를 다시 띄우지 않게 */
     var el = $('#quoteText');
     try {
       el.focus({ preventScroll: true });
@@ -2693,13 +2876,14 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
   $('#newTagInput').addEventListener('keydown', function(e){
     if (e.key === 'Enter') { e.preventDefault(); addNewTag(); }
   });
-  $('#quoteText').addEventListener('input', countText);
+  $('#quoteText').addEventListener('input', function(){ countText(); hideVoiceHint(); });
   $('#toolVoice').addEventListener('click', startVoice);
   $('#toolPhoto').addEventListener('click', toggleOcr);
   $('#vStop').addEventListener('click', function(){
     if (voice.on) stopVoice();
     else hideVoiceCard();
   });
+  $('#vKeyboard').addEventListener('click', keyboardMic);
   $('#toolPaste').addEventListener('click', function(){
     var el = $('#quoteText');
     function fallback(){
