@@ -438,6 +438,11 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .chips.scroll::-webkit-scrollbar{display:none}
+.chips-wrap{position:relative}
+.chips-wrap::after{
+  content:'';position:absolute;top:0;right:-3px;width:28px;height:100%;pointer-events:none;
+  background:linear-gradient(90deg,rgba(250,248,244,0),var(--paper) 78%);border-radius:0 12px 12px 0;
+}
 .chip{
   display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
   color:var(--ink2);background:var(--card);border:1px solid var(--line);
@@ -955,7 +960,7 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
 
     <div class="sheet-body">
       <div class="field-label"><span>읽던 책</span><span class="opt">최근 읽은 책</span></div>
-      <div class="chips scroll" id="bookChips"></div>
+      <div class="chips-wrap"><div class="chips scroll" id="bookChips"></div></div>
 
       <div class="quote-box">
         <textarea id="quoteText" placeholder="책에서 마음에 남은 문장을 적어 주세요"></textarea>
@@ -1626,9 +1631,9 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
     $('#currentBarWrap').hidden = !cur.pages;
     $('#currentBar').style.width = pct + '%';
     $('#currentRead').textContent = cur.pages ? ('p.' + maxPage) : ('문장 ' + qc.length + '개');
-    $('#currentCount').innerHTML = cur.pages
-      ? ('문장 <b>' + qc.length + '개</b>')
-      : ('마지막 <b>' + esc(last) + '</b>');
+    $('#currentCount').innerHTML = !qc.length
+      ? ''
+      : (cur.pages ? ('문장 <b>' + qc.length + '개</b>') : ('마지막 <b>' + esc(last) + '</b>'));
     $('#currentBook').dataset.book = cur.id;
 
     var rest = db.books.filter(function(b){ return b.id !== cur.id; });
@@ -1645,12 +1650,15 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
   function bookRow(b, muted){
     var qc = quotesOf(b.id);
     var last = qc.length ? relDay(qc.slice().sort(byNewest)[0].createdAt) : '아직 없음';
+    var foot = qc.length
+      ? '<b>문장 ' + qc.length + '개</b><span style="opacity:.5">·</span>마지막 ' + esc(last)
+      : '<b>문장 0개</b>';
     return '<li><button class="book-row' + (muted ? ' muted' : '') + '" data-book="' + b.id + '">' +
       coverHTML(b, 'sm') +
       '<div class="book-row-info">' +
         '<h3 class="book-row-title">' + esc(b.title) + '</h3>' +
         '<p class="book-row-meta">' + esc(bookMeta(b)) + '</p>' +
-        '<p class="book-row-foot"><b>문장 ' + qc.length + '개</b><span style="opacity:.5">·</span>마지막 ' + esc(last) + '</p>' +
+        '<p class="book-row-foot">' + foot + '</p>' +
       '</div>' +
       '<span class="chev">›</span>' +
     '</button></li>';
