@@ -2988,6 +2988,29 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
     });
   }
 
+  /* 표지 OCR은 원본 그대로(큰 사진만 무손실 PNG로 축소) — JPEG 재압축이 한글 획을 뭉개 인식률을 떨어뜨린다 */
+  function prepWishImage(file){
+    if (!window.createImageBitmap) return Promise.resolve(file);
+    return createImageBitmap(file).then(function(bmp){
+      var w = bmp.width, h = bmp.height, max = 2000;
+      if (Math.max(w, h) <= max) {
+        if (bmp.close) bmp.close();
+        return file;
+      }
+      var r = max / Math.max(w, h);
+      w = Math.round(w * r); h = Math.round(h * r);
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(bmp, 0, 0, w, h);
+      if (bmp.close) bmp.close();
+      return new Promise(function(res){
+        c.toBlob(function(blob){ res(blob || file); }, 'image/png');
+      });
+    }).catch(function(){ return file; });
+  }
+
   function cleanCoverLine(t){
     return String(t || '').replace(/[|_~·•]/g, ' ').replace(/\s+/g, ' ').trim();
   }
@@ -3072,7 +3095,7 @@ mark{background:linear-gradient(180deg,transparent 58%,#F2E2BE 58%);color:inheri
 
     loadWishWorker().then(function(worker){
       if (myToken !== ws.token || !ws.open) return null;
-      return prepImage(file).then(function(img){
+      return prepWishImage(file).then(function(img){
         if (myToken !== ws.token || !ws.open) return null;
         return worker.recognize(img);
       });
